@@ -4,9 +4,10 @@ const { AndroidConfig, withAndroidManifest, withDangerousMod } = require('expo/c
 
 const RESOURCE_NAME = 'network_security_config';
 
-const NETWORK_SECURITY_CONFIG = `<?xml version="1.0" encoding="utf-8"?>
+// With a network security config present, Android ignores usesCleartextTraffic, so debug variants re-allow it for Metro.
+const networkSecurityConfig = (cleartext) => `<?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <base-config>
+    <base-config${cleartext ? ' cleartextTrafficPermitted="true"' : ''}>
         <trust-anchors>
             <certificates src="system" />
             <certificates src="user" />
@@ -15,13 +16,17 @@ const NETWORK_SECURITY_CONFIG = `<?xml version="1.0" encoding="utf-8"?>
 </network-security-config>
 `;
 
+const SOURCE_SETS = { main: false, debug: true, debugOptimized: true };
+
 function withNetworkSecurityConfigFile(config) {
   return withDangerousMod(config, [
     'android',
     async (config) => {
-      const xmlDir = path.join(config.modRequest.platformProjectRoot, 'app/src/main/res/xml');
-      fs.mkdirSync(xmlDir, { recursive: true });
-      fs.writeFileSync(path.join(xmlDir, `${RESOURCE_NAME}.xml`), NETWORK_SECURITY_CONFIG);
+      for (const [sourceSet, cleartext] of Object.entries(SOURCE_SETS)) {
+        const xmlDir = path.join(config.modRequest.platformProjectRoot, `app/src/${sourceSet}/res/xml`);
+        fs.mkdirSync(xmlDir, { recursive: true });
+        fs.writeFileSync(path.join(xmlDir, `${RESOURCE_NAME}.xml`), networkSecurityConfig(cleartext));
+      }
       return config;
     },
   ]);
