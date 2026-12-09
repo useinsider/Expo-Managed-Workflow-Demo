@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "{YOUR_BUNDLE_IDENTIFIER}",
+      "bundleIdentifier": "com.useinsider.demo.internal",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSLocationWhenInUseUsageDescription": "This app needs access to your location to provide you with the best experience.",
@@ -34,7 +34,7 @@
         "android.permission.ACCESS_BACKGROUND_LOCATION",
         "android.permission.POST_NOTIFICATIONS"
       ],
-      "package": "{YOUR_PACKAGE_NAME}"
+      "package": "com.useinsider.ecommerce"
     },
     "web": {
       "output": "static",
@@ -57,14 +57,14 @@
       [
         "expo-insider-plugin",
         {
-          "appGroup": "{YOUR_APP_GROUP}",
+          "appGroup": "group.com.useinsider.mobile-ios",
           "partnerName": "{YOUR_PARTNER_NAME}",
           "overrideUNUserNotificationCenterDelegate": true,
           "enablePushViewOnForegroundStatus": true,
           "insiderRichPush": true,
           "insiderAdvancedPush": true,
           "mode": "production",
-          "developmentTeam": "{YOUR_DEVELOPMENT_TEAM}",
+          "developmentTeam": "276CUFK954",
           "minimumDeploymentTarget": "16.4"
         }
       ],
@@ -73,9 +73,13 @@
         {
           "ios": {
             "useFrameworks": "static"
+          },
+          "android": {
+            "extraProguardRules": "-keep class * extends androidx.room.RoomDatabase { <init>(); }"
           }
         }
       ],
+      "./plugins/withNetworkSecurityConfig",
       "expo-font",
       "expo-image",
       "expo-status-bar",

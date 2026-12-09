@@ -9,15 +9,9 @@ if (!process.argv.includes('--ci')) {
 
 const root = path.resolve(__dirname, '..');
 const appJsonPath = path.join(root, 'app.json');
-const packageName = 'com.example.expodemomw.ci';
-
 const dummies = {
-  YOUR_BUNDLE_IDENTIFIER: packageName,
-  YOUR_PACKAGE_NAME: packageName,
   // Becomes the insider<partner> URL scheme, so it must stay lowercase letters only.
   YOUR_PARTNER_NAME: 'cidummypartner',
-  YOUR_APP_GROUP: `group.${packageName}`,
-  YOUR_DEVELOPMENT_TEAM: 'CIDUMMY000',
 };
 
 let appJson = fs.readFileSync(appJsonPath, 'utf8');
@@ -31,7 +25,8 @@ if (leftover) {
 }
 fs.writeFileSync(appJsonPath, appJson);
 
-// Generated rather than committed so the fake Firebase config can never drift from the dummy package name.
+// Generated rather than committed so the fake Firebase config can never drift from the app's package name.
+const packageName = JSON.parse(appJson).expo.android.package;
 const googleServices = {
   project_info: {
     project_number: '000000000000',

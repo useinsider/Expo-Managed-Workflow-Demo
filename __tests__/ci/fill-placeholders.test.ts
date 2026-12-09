@@ -27,8 +27,9 @@ function fixture(extra: string): string {
   return `${JSON.stringify(
     {
       expo: {
-        ios: { bundleIdentifier: '{YOUR_BUNDLE_IDENTIFIER}' },
-        android: { package: '{YOUR_PACKAGE_NAME}', googleServicesFile: './google-services.json' },
+        ios: { bundleIdentifier: 'com.example.demo' },
+        android: { package: 'com.example.demo', googleServicesFile: './google-services.json' },
+        plugins: [['expo-insider-plugin', { partnerName: '{YOUR_PARTNER_NAME}' }]],
         extra: { note: extra },
       },
     },

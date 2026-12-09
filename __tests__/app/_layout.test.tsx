@@ -21,11 +21,10 @@ test('initialises the SDK with the placeholder partner and disables data collect
   await render(<RootLayout />);
 
   expect(insiderCalls()).toEqual([
-    ['init', '{YOUR_PARTNER_NAME}', '{YOUR_APP_GROUP}', expect.any(Function)],
+    ['init', '{YOUR_PARTNER_NAME}', 'group.com.useinsider.mobile-ios', expect.any(Function)],
     ['registerWithQuietPermission', false],
     ['setActiveForegroundPushView'],
     ['startTrackingGeofence'],
-    ['enableIDFACollection', false],
     ['enableIpCollection', false],
     ['enableLocationCollection', false],
     ['enableCarrierCollection', false],

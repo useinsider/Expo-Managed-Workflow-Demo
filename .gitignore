@@ -43,3 +43,7 @@ app-example
 /android
 
 package-lock.json
+
+# Firebase and Huawei app configs; copied locally, never committed
+google-services.json
+agconnect-services.json
