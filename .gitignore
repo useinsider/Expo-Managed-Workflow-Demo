@@ -42,8 +42,17 @@ app-example
 /ios
 /android
 
-package-lock.json
-
 # Firebase and Huawei app configs; copied locally, never committed
 google-services.json
 agconnect-services.json
+
+# IDE and editor settings
+.vscode/
+.idea/
+.fleet/
+.zed/
+*.code-workspace
+*.iml
+
+# Claude Code local state and worktrees
+.claude/

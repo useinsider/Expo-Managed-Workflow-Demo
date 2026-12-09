@@ -32,7 +32,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+        run: npm ci --registry=https://registry.npmjs.org --no-audit --no-fund
 
       # Generates the gitignored typed-routes declarations; the diff check proves no tracked file was rewritten.
       - name: Generate typed routes
@@ -70,7 +70,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Install dependencies
-        run: npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+        run: npm ci --registry=https://registry.npmjs.org --no-audit --no-fund
 
       - name: Check Expo SDK compatibility
         run: npx expo install --check
@@ -112,7 +112,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+        run: npm ci --registry=https://registry.npmjs.org --no-audit --no-fund
 
       - name: Fill placeholders
         run: node ci/fill-placeholders.js --ci

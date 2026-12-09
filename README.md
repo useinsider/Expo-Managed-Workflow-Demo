@@ -174,7 +174,7 @@ Expo SDK 58 enables R8 for release builds. Without a keep rule, R8 strips the co
 
 ### Android Network Security Config
 
-The local config plugin `plugins/withNetworkSecurityConfig.js` adds a network security config that trusts both system and user-installed certificate authorities, so the SDK's requests also work behind a TLS-inspecting proxy whose CA is installed on the device. Remove the plugin from `app.json` if your app must trust system CAs only.
+The local config plugin `plugins/withNetworkSecurityConfig.js` adds a network security config that trusts both system and user-installed certificate authorities, so the SDK's requests also work behind a TLS-inspecting proxy whose CA is installed on the device. The `debug` and `debugOptimized` variants also allow cleartext traffic, which the Metro bundler needs. Remove the plugin from `app.json` if your app must trust system CAs only.
 
 ## Project Structure
 
@@ -251,4 +251,4 @@ If you encounter routing issues:
 
 ## License
 
-This project is a demo application for Insider SDK integration.
+This project is a demo application for Insider SDK integration, licensed under the [MIT License](LICENSE).
