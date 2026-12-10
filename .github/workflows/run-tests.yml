@@ -79,7 +79,7 @@ jobs:
         run: node ci/fill-placeholders.js --ci
 
       - name: Export bundles
-        run: npx expo export --platform android --platform ios --output-dir "$RUNNER_TEMP/export"
+        run: npx expo export --output-dir "$RUNNER_TEMP/export"
 
       - name: Prebuild
         run: npx expo prebuild --platform android --clean --no-install
