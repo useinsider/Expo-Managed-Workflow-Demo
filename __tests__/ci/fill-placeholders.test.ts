@@ -27,8 +27,9 @@ function fixture(extra: string): string {
   return `${JSON.stringify(
     {
       expo: {
-        ios: { bundleIdentifier: '{YOUR_BUNDLE_IDENTIFIER}' },
-        android: { package: '{YOUR_PACKAGE_NAME}', googleServicesFile: './google-services.json' },
+        ios: { bundleIdentifier: 'com.example.demo' },
+        android: { package: 'com.example.demo', googleServicesFile: './google-services.json' },
+        plugins: [['expo-insider-plugin', { partnerName: '{YOUR_PARTNER_NAME}' }]],
         extra: { note: extra },
       },
     },
@@ -62,4 +63,16 @@ test('fails on an unknown placeholder without rewriting app.json', () => {
   expect(result.stderr).toContain('Unhandled placeholders in app.json: {YOUR_UNKNOWN}');
   expect(fs.readFileSync(appJsonPath, 'utf8')).toBe(original);
   expect(fs.existsSync(path.join(workspace, 'google-services.json'))).toBe(false);
+});
+
+test('fills the partner placeholder and writes google-services.json for the app package', () => {
+  createWorkspace(fixture('none'));
+
+  const result = runScript(['--ci']);
+
+  expect(result.status).toBe(0);
+  const appJson = JSON.parse(fs.readFileSync(appJsonPath, 'utf8'));
+  expect(appJson.expo.plugins[0][1].partnerName).toBe('cidummypartner');
+  const googleServices = JSON.parse(fs.readFileSync(path.join(workspace, 'google-services.json'), 'utf8'));
+  expect(googleServices.client[0].client_info.android_client_info.package_name).toBe('com.example.demo');
 });

@@ -43,16 +43,18 @@ This Expo Router demo application contains simple methods that you can use with 
    npm install
    ```
 
-2. Replace partner name and app group values in `app/_layout.tsx` with your Insider credentials.
+2. Replace `{YOUR_PARTNER_NAME}` with your Insider partner name in `app/_layout.tsx`, `app/+native-intent.tsx` and `partnerName` in `app.json`. The other values are set for Insider's internal test apps; replace them to run the demo with your own app:
+
+   | Value | Where | Demo value |
+   |---|---|---|
+   | App group | `app/_layout.tsx`, `appGroup` in `app.json` | `group.com.useinsider.mobile-ios` |
+   | Apple Team ID | `developmentTeam` in `app.json` | `276CUFK954` |
+   | iOS bundle identifier | `ios.bundleIdentifier` in `app.json` | `com.useinsider.demo.internal` |
+   | Android package | `android.package` in `app.json` | `com.useinsider.ecommerce` |
 
    **Note:** You can easily find the warnings added as comments by searching the `FIXME-INSIDER` key in the project and quickly make the necessary arrangements for your project.
 
-3. Update `app.json` with your Insider configuration:
-   - Replace `partnerName`,
-   - Replace `appGroup` value,
-   - Replace `developmentTeam` with your Apple Team ID in `expo-insider-plugin` configuration
-   - Replace `bundleIdentifier` for iOS in ios configuration
-   - Replace `package` for Android in android configuration
+3. Add `google-services.json` to the root directory of the project. It is git-ignored; for the demo values, copy it from the `app` module of the Android SDK repository.
 
 4. **Important:** Before building the project, connect it to EAS (Expo Application Services):
    - Visit [https://expo.dev/new](https://expo.dev/new)
@@ -122,7 +124,7 @@ eas build --platform android --profile production
 
 ### Android
 
-1. Add `google-services.json` to the root directory of the project (required for Firebase/Google Services).
+1. Add `google-services.json` to the root directory of the project (required for Firebase/Google Services; see Installation).
 
 2. Update `app.json`:
    - The `expo-insider-plugin` automatically configures Android manifest placeholders. Ensure your `partnerName` is correctly set in the plugin configuration. (This step is important to add test device with QR or Email in the panel.)
@@ -161,6 +163,18 @@ eas build --platform android --profile production
 On iOS, when connecting to QR codes or links sent via Insider email in Insider InOne, Expo Router may attempt to automatically redirect to a page. To prevent this automatic redirection, we've implemented a middleware workaround using the `+native-intent.tsx` file. This file intercepts deep link paths and prevents Expo Router from handling Insider-specific links, allowing the Insider SDK to process them correctly.
 
 **Important:** Make sure to replace `{YOUR_PARTNER_NAME}` in `app/+native-intent.tsx` with your actual Insider partner name. The path check should match your Insider deep link format (e.g., `insiderYOUR_PARTNER_NAME`).
+
+### Android Release Builds and R8
+
+Expo SDK 58 enables R8 for release builds. Without a keep rule, R8 strips the constructor Room needs to create the WorkManager database that `react-native-insider` uses, and the app crashes at launch. The demo adds the rule through `expo-build-properties` in `app.json`:
+
+```
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+```
+
+### Android Network Security Config
+
+The local config plugin `plugins/withNetworkSecurityConfig.js` adds a network security config that trusts both system and user-installed certificate authorities, so the SDK's requests also work behind a TLS-inspecting proxy whose CA is installed on the device. The `debug` and `debugOptimized` variants also allow cleartext traffic, which the Metro bundler needs. Remove the plugin from `app.json` if your app must trust system CAs only.
 
 ## Project Structure
 
@@ -237,4 +251,4 @@ If you encounter routing issues:
 
 ## License
 
-This project is a demo application for Insider SDK integration.
+This project is a demo application for Insider SDK integration, licensed under the [MIT License](LICENSE).

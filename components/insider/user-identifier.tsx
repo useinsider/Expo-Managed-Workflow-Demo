@@ -23,7 +23,7 @@ const UserIdentifiers = () => {
     let identifiers = new RNInsiderIdentifier();
     identifiers.addEmail("mobilexuseinsider@useinsider.com");
 
-    currentUser.login(identifiers, (insiderID: string) => {
+    currentUser.login(identifiers, (insiderID: string | null) => {
       console.log("[INSIDER][insiderID]: ", insiderID);
     });
 
@@ -41,7 +41,7 @@ const UserIdentifiers = () => {
   const logoutResettingInsiderID = () => {
     let currentUser = RNInsider.getCurrentUser();
 
-    currentUser.logoutResettingInsiderID(null, (insiderID: string) => {
+    currentUser.logoutResettingInsiderID(null, (insiderID: string | null) => {
       console.log("[INSIDER][insiderID]: ", insiderID);
     });
 

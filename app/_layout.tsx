@@ -53,7 +53,7 @@ const initInsider = () => {
   // FIXME-INSIDER: Please change with your partner name and app group.
   RNInsider.init(
     "{YOUR_PARTNER_NAME}",
-    "{YOUR_APP_GROUP}",
+    "group.com.useinsider.mobile-ios",
     (type: any, data: any) => {
       switch (type) {
         case InsiderCallbackType.NOTIFICATION_OPEN:
@@ -75,7 +75,6 @@ const initInsider = () => {
   RNInsider.registerWithQuietPermission(false);
   RNInsider.setActiveForegroundPushView();
   RNInsider.startTrackingGeofence();
-  RNInsider.enableIDFACollection(false);
   RNInsider.enableIpCollection(false);
   RNInsider.enableLocationCollection(false);
   RNInsider.enableCarrierCollection(false);
