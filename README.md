@@ -43,7 +43,7 @@ This Expo Router demo application contains simple methods that you can use with 
    npm install
    ```
 
-2. Replace `{YOUR_PARTNER_NAME}` with your Insider partner name in `partnerName` in `app.json`; `constants/insider.ts` reads it from the app config for `app/_layout.tsx` and `app/+native-intent.tsx`. Optionally, set the `EXPO_PUBLIC_INSIDER_PARTNER` environment variable instead (in your shell or a `.env.local` file, which Expo loads; for EAS cloud builds in the build profile's `env` in `eas.json` or with `eas env:create`): `app.config.js` then overrides `partnerName` at config time, and `app.json` stays as it is. Rebuild the native app after changing the partner. The other values are set for Insider's internal test apps; replace them to run the demo with your own app:
+2. Replace `{YOUR_PARTNER_NAME}` with your Insider partner name in `partnerName` in `app.json`; `constants/insider.ts` reads it from the app config for `app/_layout.tsx` and `app/+native-intent.tsx`. Optionally, set the `EXPO_PUBLIC_INSIDER_PARTNER` environment variable instead (in your shell or a `.env.local` file, which Expo loads; for EAS cloud builds in the build profile's `env` in `eas.json` or with `eas env:create`): `app.config.js` then overrides `partnerName` at config time, and `app.json` stays as it is. Rebuild the native app after changing the partner. In a development build the JavaScript gets the partner from `npx expo start`, so set the variable there too (`.env.local`, or `eas env:pull` when it is only in EAS). The other values are set for Insider's internal test apps; replace them to run the demo with your own app:
 
    | Value | Where | Demo value |
    |---|---|---|
@@ -162,7 +162,7 @@ eas build --platform android --profile production
 
 On iOS, when connecting to QR codes or links sent via Insider email in Insider InOne, Expo Router may attempt to automatically redirect to a page. To prevent this automatic redirection, we've implemented a middleware workaround using the `+native-intent.tsx` file. This file intercepts deep link paths and prevents Expo Router from handling Insider-specific links, allowing the Insider SDK to process them correctly.
 
-**Important:** `app/+native-intent.tsx` matches `insider<partner>` with the `partnerName` from the app config (see step 2). The path check should match your Insider deep link format (e.g., `insiderYOUR_PARTNER_NAME`).
+**Important:** `app/+native-intent.tsx` matches `insider<partner>` with the `partnerName` from the app config (see step 2), so no manual edit is needed.
 
 ### Android Release Builds and R8
 
