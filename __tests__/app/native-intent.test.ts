@@ -16,3 +16,16 @@ test.each(['/', '/(tabs)', 'expodemomw://home', 'insiderotherpartner://test'])(
     expect(insiderCalls()).toEqual([]);
   },
 );
+
+test('matches the partner from the expo-insider-plugin app config', () => {
+  const link = 'insiderexamplepartner://test-device?id=abc';
+  jest.isolateModules(() => {
+    jest.doMock('expo-constants', () => ({
+      expoConfig: { plugins: [['expo-insider-plugin', { partnerName: 'examplepartner' }]] },
+    }));
+    const { redirectSystemPath: redirect } = require('@/app/+native-intent');
+    const { insiderCalls: isolatedCalls } = require('@/test-utils/insider');
+    expect(redirect({ path: link, initial: true })).toBe('');
+    expect(isolatedCalls()).toEqual([['handleURL', link]]);
+  });
+});
