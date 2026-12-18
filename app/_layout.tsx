@@ -5,6 +5,7 @@ import RNInsider from 'react-native-insider';
 import InsiderCallbackType from 'react-native-insider/src/InsiderCallbackType';
 import 'react-native-reanimated';
 
+import { INSIDER_PARTNER } from '@/constants/insider';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useEffect } from 'react';
 
@@ -50,9 +51,9 @@ async function requestLocationPermission() {
 }
 
 const initInsider = () => {
-  // FIXME-INSIDER: Please change with your partner name and app group.
+  // FIXME-INSIDER: Set EXPO_PUBLIC_INSIDER_PARTNER and change the app group.
   RNInsider.init(
-    "{YOUR_PARTNER_NAME}",
+    INSIDER_PARTNER,
     "group.com.useinsider.mobile-ios",
     (type: any, data: any) => {
       switch (type) {

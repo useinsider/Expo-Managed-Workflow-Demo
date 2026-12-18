@@ -1,0 +1,1 @@
+export const INSIDER_PARTNER = process.env.EXPO_PUBLIC_INSIDER_PARTNER || '{YOUR_PARTNER_NAME}';
