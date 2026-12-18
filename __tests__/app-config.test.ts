@@ -12,7 +12,10 @@ afterEach(() => {
   delete process.env.EXPO_PUBLIC_INSIDER_PARTNER;
 });
 
-test('keeps app.json unchanged when EXPO_PUBLIC_INSIDER_PARTNER is not set', () => {
+test('keeps app.json unchanged when EXPO_PUBLIC_INSIDER_PARTNER is not set or empty', () => {
+  expect(appConfig({ config: appJson.expo })).toBe(appJson.expo);
+
+  process.env.EXPO_PUBLIC_INSIDER_PARTNER = '';
   expect(appConfig({ config: appJson.expo })).toBe(appJson.expo);
 });
 

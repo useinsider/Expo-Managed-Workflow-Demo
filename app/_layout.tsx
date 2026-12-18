@@ -51,7 +51,7 @@ async function requestLocationPermission() {
 }
 
 const initInsider = () => {
-  // FIXME-INSIDER: Set EXPO_PUBLIC_INSIDER_PARTNER and change the app group.
+  // FIXME-INSIDER: Please change with your app group; the partner name comes from app.json (see README).
   RNInsider.init(
     INSIDER_PARTNER,
     "group.com.useinsider.mobile-ios",

@@ -17,17 +17,15 @@ test.each(['/', '/(tabs)', 'expodemomw://home', 'insiderotherpartner://test'])(
   },
 );
 
-test('matches the partner set by EXPO_PUBLIC_INSIDER_PARTNER', () => {
+test('matches the partner from the expo-insider-plugin app config', () => {
   const link = 'insiderexamplepartner://test-device?id=abc';
-  process.env.EXPO_PUBLIC_INSIDER_PARTNER = 'examplepartner';
-  try {
-    jest.isolateModules(() => {
-      const { redirectSystemPath: redirect } = require('@/app/+native-intent');
-      const { insiderCalls: isolatedCalls } = require('@/test-utils/insider');
-      expect(redirect({ path: link, initial: true })).toBe('');
-      expect(isolatedCalls()).toEqual([['handleURL', link]]);
-    });
-  } finally {
-    delete process.env.EXPO_PUBLIC_INSIDER_PARTNER;
-  }
+  jest.isolateModules(() => {
+    jest.doMock('expo-constants', () => ({
+      expoConfig: { plugins: [['expo-insider-plugin', { partnerName: 'examplepartner' }]] },
+    }));
+    const { redirectSystemPath: redirect } = require('@/app/+native-intent');
+    const { insiderCalls: isolatedCalls } = require('@/test-utils/insider');
+    expect(redirect({ path: link, initial: true })).toBe('');
+    expect(isolatedCalls()).toEqual([['handleURL', link]]);
+  });
 });

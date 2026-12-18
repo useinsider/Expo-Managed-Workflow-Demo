@@ -43,7 +43,7 @@ This Expo Router demo application contains simple methods that you can use with 
    npm install
    ```
 
-2. Set the `EXPO_PUBLIC_INSIDER_PARTNER` environment variable to your Insider partner name (in your shell or a `.env.local` file, which Expo loads; for EAS cloud builds set it in the build profile's `env` in `eas.json` or with `eas env:create`). `constants/insider.ts` passes it to `app/_layout.tsx` and `app/+native-intent.tsx`, and `app.config.js` overrides the `expo-insider-plugin` `partnerName` from `app.json` at config time (`app.json` keeps the `{YOUR_PARTNER_NAME}` placeholder, which stays when the variable is unset). After changing it, rebuild the native app as well, since the URL scheme and manifest placeholder are written at prebuild. The other values are set for Insider's internal test apps; replace them to run the demo with your own app:
+2. Replace `{YOUR_PARTNER_NAME}` with your Insider partner name in `partnerName` in `app.json`; `constants/insider.ts` reads it from the app config for `app/_layout.tsx` and `app/+native-intent.tsx`. Optionally, set the `EXPO_PUBLIC_INSIDER_PARTNER` environment variable instead (in your shell or a `.env.local` file, which Expo loads; for EAS cloud builds in the build profile's `env` in `eas.json` or with `eas env:create`): `app.config.js` then overrides `partnerName` at config time, and `app.json` stays as it is. Rebuild the native app after changing the partner. The other values are set for Insider's internal test apps; replace them to run the demo with your own app:
 
    | Value | Where | Demo value |
    |---|---|---|
@@ -127,7 +127,7 @@ eas build --platform android --profile production
 1. Add `google-services.json` to the root directory of the project (required for Firebase/Google Services; see Installation).
 
 2. Update `app.json`:
-   - The `expo-insider-plugin` automatically configures Android manifest placeholders. It takes `partnerName` from `EXPO_PUBLIC_INSIDER_PARTNER` (see step 2). (This step is important to add test device with QR or Email in the panel.)
+   - The `expo-insider-plugin` automatically configures Android manifest placeholders. Ensure your `partnerName` is correctly set in the plugin configuration (see step 2). (This step is important to add test device with QR or Email in the panel.)
    - Update `package` value with your Android package name.
 
 3. Build using EAS:
@@ -162,7 +162,7 @@ eas build --platform android --profile production
 
 On iOS, when connecting to QR codes or links sent via Insider email in Insider InOne, Expo Router may attempt to automatically redirect to a page. To prevent this automatic redirection, we've implemented a middleware workaround using the `+native-intent.tsx` file. This file intercepts deep link paths and prevents Expo Router from handling Insider-specific links, allowing the Insider SDK to process them correctly.
 
-**Important:** `app/+native-intent.tsx` matches `insider<partner>` with the partner from `EXPO_PUBLIC_INSIDER_PARTNER`. The path check should match your Insider deep link format (e.g., `insiderYOUR_PARTNER_NAME`).
+**Important:** `app/+native-intent.tsx` matches `insider<partner>` with the `partnerName` from the app config (see step 2). The path check should match your Insider deep link format (e.g., `insiderYOUR_PARTNER_NAME`).
 
 ### Android Release Builds and R8
 
@@ -221,7 +221,7 @@ If you encounter routing issues:
 
 ### Insider SDK Not Initializing
 
-- Verify `EXPO_PUBLIC_INSIDER_PARTNER` is set and the app group is correct in `app/_layout.tsx`
+- Verify your partner name (`partnerName` in `app.json`, or `EXPO_PUBLIC_INSIDER_PARTNER`) and app group are correctly set
 - Check that `expo-insider-plugin` is properly configured in `app.json`
 - Ensure all configuration values in `app.json` match your Insider account settings
 - Rebuild the app after making configuration changes: `eas build --platform {platform} --profile development`
